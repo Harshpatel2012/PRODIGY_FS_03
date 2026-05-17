@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support – LocalMart</title>
+  <meta name="description" content="LocalMart customer support. Get help with orders, returns, refunds, and more. Live chat and FAQ available." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <div class="notification-bar" id="notif-bar">
+    <span>🎉 Free delivery on orders above ₹499! Use code <strong>LOCALFREE</strong></span>
+    <button class="notif-close" onclick="document.getElementById('notif-bar').style.display='none'" aria-label="Close">✕</button>
+  </div>
+
+  <header class="header" id="main-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo" aria-label="LocalMart Home">
+        <div class="logo-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="url(#gradS1)"/><path d="M6 12h20l-2 12H8L6 12Z" fill="white" opacity=".9"/><path d="M11 12V9a5 5 0 0110 0v3" stroke="white" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="gradS1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs></svg></div>
+        <span class="logo-text">Local<span>Mart</span></span>
+      </a>
+      <div class="search-wrapper" id="search-wrapper">
+        <form class="search-form" onsubmit="handleSearch(event)" role="search">
+          <input type="search" id="search-input" placeholder="Search products..." class="search-input" autocomplete="off" aria-label="Search" />
+          <button type="submit" class="search-btn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        </form>
+        <div class="search-suggestions" id="search-suggestions"></div>
+      </div>
+      <div class="header-actions">
+        <a href="account.html" class="action-btn" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="action-label">Account</span></a>
+        <a href="orders.html" class="action-btn" aria-label="Orders"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 12 2 2 4-4"/></svg><span class="action-label">Orders</span></a>
+        <button class="action-btn cart-btn" onclick="toggleCart()" aria-label="Cart" id="cart-toggle-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="action-label">Cart</span><span class="cart-count" id="cart-count">0</span></button>
+        <button class="menu-toggle" id="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="products.html" class="mobile-nav-link">Products</a>
+      <a href="orders.html" class="mobile-nav-link">My Orders</a>
+      <a href="support.html" class="mobile-nav-link active">Support</a>
+      <a href="account.html" class="mobile-nav-link">Account</a>
+    </nav>
+  </header>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+    <div class="cart-header"><h2 class="cart-title">Shopping Cart <span id="cart-header-count">(0)</span></h2><button class="cart-close" onclick="toggleCart()" aria-label="Close">✕</button></div>
+    <div class="cart-items" id="cart-items"><div class="cart-empty" id="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty</p><a href="products.html" class="btn btn-primary" onclick="toggleCart()">Start Shopping</a></div></div>
+    <div class="cart-footer" id="cart-footer" style="display:none;"><div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0.00</span></div><div class="cart-delivery-note">🚚 Free delivery on orders above ₹499</div><a href="checkout.html" class="btn btn-primary btn-full">Proceed to Checkout</a><button class="btn btn-outline btn-full" onclick="toggleCart()">Continue Shopping</button></div>
+  </aside>
+
+  <section class="page-hero support-hero" aria-label="Support page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Customer Support</span></nav>
+      <h1 class="page-title">How Can We Help?</h1>
+      <p class="page-subtitle">We're here for you 24/7. Search for answers or contact our team.</p>
+      <form class="support-search-form" onsubmit="searchFAQ(event)" role="search">
+        <input type="search" id="faq-search" placeholder="Search FAQs, topics, order issues..." class="support-search-input" aria-label="Search support" autocomplete="off" />
+        <button type="submit" class="btn btn-primary" aria-label="Search support">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container support-page" id="main-content">
+
+    <!-- Quick Actions -->
+    <section class="support-quick-actions" aria-labelledby="quick-actions-heading">
+      <h2 class="section-title" id="quick-actions-heading">Quick Actions</h2>
+      <div class="quick-actions-grid">
+        <a href="orders.html" class="quick-action-card" id="qa-track">
+          <div class="qa-icon">📦</div>
+          <h3>Track Order</h3>
+          <p>Check your delivery status</p>
+        </a>
+        <button class="quick-action-card" onclick="showReturnForm()" id="qa-return">
+          <div class="qa-icon">↩️</div>
+          <h3>Return & Refund</h3>
+          <p>Request a return or refund</p>
+        </button>
+        <button class="quick-action-card" onclick="openLiveChat()" id="qa-chat">
+          <div class="qa-icon">💬</div>
+          <h3>Live Chat</h3>
+          <p>Chat with our support team</p>
+        </button>
+        <a href="tel:+918001234567" class="quick-action-card" id="qa-call">
+          <div class="qa-icon">📞</div>
+          <h3>Call Us</h3>
+          <p>+91 800-123-4567</p>
+        </a>
+        <a href="mailto:support@localmart.in" class="quick-action-card" id="qa-email">
+          <div class="qa-icon">✉️</div>
+          <h3>Email Us</h3>
+          <p>support@localmart.in</p>
+        </a>
+        <button class="quick-action-card" onclick="scrollToSection('shipping')" id="qa-shipping">
+          <div class="qa-icon">🚚</div>
+          <h3>Shipping Info</h3>
+          <p>Delivery times & areas</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" aria-labelledby="faq-heading" id="faq-section">
+      <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-categories" role="tablist">
+        <button class="faq-cat-btn active" role="tab" aria-selected="true" onclick="filterFAQ('all')" id="faq-tab-all">All</button>
+        <button class="faq-cat-btn" role="tab" aria-selected="false" onclick="filterFAQ('orders')" id="faq-tab-orders">Orders</button>
+        <button class="faq-cat-btn" role="tab" aria-selected="false" onclick="filterFAQ('payment')" id="faq-tab-payment">Payment</button>
+        <button class="faq-cat-btn" role="tab" aria-selected="false" onclick="filterFAQ('delivery')" id="faq-tab-delivery">Delivery</button>
+        <button class="faq-cat-btn" role="tab" aria-selected="false" onclick="filterFAQ('returns')" id="faq-tab-returns">Returns</button>
+      </div>
+      <div class="faq-list" id="faq-list">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- Shipping Info -->
+    <section class="shipping-info-section" id="shipping" aria-labelledby="shipping-heading">
+      <h2 class="section-title" id="shipping-heading">Shipping Information</h2>
+      <div class="shipping-grid">
+        <div class="shipping-card">
+          <div class="shipping-icon">⚡</div>
+          <h3>Express Delivery</h3>
+          <p>2-hour delivery within 5km radius. Available 8AM – 8PM daily.</p>
+          <div class="shipping-price">₹49</div>
+        </div>
+        <div class="shipping-card">
+          <div class="shipping-icon">🚚</div>
+          <h3>Standard Delivery</h3>
+          <p>Same-day delivery for orders placed before 2PM. Available citywide.</p>
+          <div class="shipping-price">₹29</div>
+        </div>
+        <div class="shipping-card featured-shipping">
+          <div class="shipping-icon">🎉</div>
+          <h3>Free Delivery</h3>
+          <p>Free delivery on all orders above ₹499. No code needed at checkout.</p>
+          <div class="shipping-price">FREE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <h2 class="section-title" id="contact-heading">Send Us a Message</h2>
+      <div class="contact-layout">
+        <form class="contact-form" id="contact-form" onsubmit="handleContactForm(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Your Name *</label>
+              <input type="text" id="contact-name" placeholder="Raj Kumar" required class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address *</label>
+              <input type="email" id="contact-email" placeholder="raj@example.com" required class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-order">Order Number (optional)</label>
+            <input type="text" id="contact-order" placeholder="LM-2026-XXXX" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Subject *</label>
+            <select id="contact-subject" required class="form-input" aria-label="Subject">
+              <option value="">Select a topic</option>
+              <option value="order-tracking">Order Tracking</option>
+              <option value="return-refund">Return & Refund</option>
+              <option value="payment">Payment Issue</option>
+              <option value="product-quality">Product Quality</option>
+              <option value="delivery">Delivery Problem</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message" rows="5" placeholder="Please describe your issue in detail..." required class="form-input form-textarea"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="contact-submit-btn">Send Message</button>
+        </form>
+        <div class="contact-info">
+          <div class="contact-info-card">
+            <div class="contact-info-icon">⏰</div>
+            <h4>Support Hours</h4>
+            <p>Monday – Saturday: 8AM – 9PM<br>Sunday: 9AM – 6PM</p>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">📞</div>
+            <h4>Phone Support</h4>
+            <p>+91 800-123-4567<br><small>Toll-free</small></p>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">⚡</div>
+            <h4>Response Time</h4>
+            <p>Email: within 2 hours<br>Chat: instant</p>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">📍</div>
+            <h4>Store Address</h4>
+            <p>123 Main Street,<br>New Delhi – 110001</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Chat Widget -->
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-window" id="chat-window" style="display:none;">
+      <div class="chat-header-bar">
+        <div class="chat-agent-info">
+          <div class="agent-avatar">👩‍💼</div>
+          <div>
+            <div class="agent-name">LocalMart Support</div>
+            <div class="agent-status">● Online</div>
+          </div>
+        </div>
+        <button class="chat-close-btn" onclick="toggleChat()" aria-label="Close chat">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg agent-msg">
+          <div class="msg-avatar">👩‍💼</div>
+          <div class="msg-bubble">Hello! 👋 Welcome to LocalMart Support. How can I help you today?</div>
+        </div>
+      </div>
+      <div class="quick-replies" id="quick-replies">
+        <button onclick="sendQuickReply('Track my order')" class="quick-reply-btn">Track my order</button>
+        <button onclick="sendQuickReply('Return a product')" class="quick-reply-btn">Return a product</button>
+        <button onclick="sendQuickReply('Payment issue')" class="quick-reply-btn">Payment issue</button>
+      </div>
+      <form class="chat-input-form" onsubmit="sendChatMessage(event)" role="form">
+        <input type="text" id="chat-input" placeholder="Type your message..." class="chat-input" autocomplete="off" aria-label="Chat message" />
+        <button type="submit" class="chat-send-btn" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </div>
+    <button class="chat-toggle" onclick="toggleChat()" aria-label="Open chat support" id="chat-toggle-btn">
+      <span class="chat-icon">💬</span>
+      <span class="chat-badge" id="chat-badge">1</span>
+    </button>
+  </div>
+
+  <!-- Return Modal -->
+  <div class="modal-overlay" id="return-modal-overlay" onclick="closeReturnForm()"></div>
+  <div class="modal" id="return-modal" role="dialog" aria-modal="true" aria-labelledby="return-modal-title">
+    <button class="modal-close" onclick="closeReturnForm()" aria-label="Close">✕</button>
+    <div class="modal-content">
+      <h2 id="return-modal-title" style="margin-bottom:1.5rem;">Request Return / Refund</h2>
+      <form id="return-form" onsubmit="handleReturnForm(event)" novalidate>
+        <div class="form-group">
+          <label for="return-order-id">Order Number *</label>
+          <input type="text" id="return-order-id" placeholder="LM-2026-XXXX" required class="form-input" />
+        </div>
+        <div class="form-group">
+          <label for="return-reason">Reason for Return *</label>
+          <select id="return-reason" required class="form-input" aria-label="Return reason">
+            <option value="">Select reason</option>
+            <option value="wrong-item">Received wrong item</option>
+            <option value="damaged">Item damaged/defective</option>
+            <option value="not-as-described">Not as described</option>
+            <option value="changed-mind">Changed my mind</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="return-details">Additional Details</label>
+          <textarea id="return-details" rows="3" placeholder="Please provide more details..." class="form-input form-textarea"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Submit Return Request</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0; padding-top:2rem;">
+        <p>© 2026 LocalMart. All rights reserved.</p>
+        <div class="payment-badges">
+          <span class="pay-badge">💳 Cards</span>
+          <span class="pay-badge">📱 UPI</span>
+          <span class="pay-badge">💰 COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/support.js"></script>
+</body>
+</html>

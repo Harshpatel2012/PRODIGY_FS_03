@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalMart – Your Neighborhood Store Online</title>
+  <meta name="description" content="LocalMart brings your favorite neighborhood store online. Browse fresh produce, electronics, clothing, and more. Fast delivery, great prices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <!-- ===== NOTIFICATION BAR ===== -->
+  <div class="notification-bar" id="notif-bar">
+    <span>🎉 Free delivery on orders above ₹499! Use code <strong>LOCALFREE</strong> at checkout</span>
+    <button class="notif-close" onclick="document.getElementById('notif-bar').style.display='none'" aria-label="Close notification">✕</button>
+  </div>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="header" id="main-header">
+    <div class="header-inner container">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo" aria-label="LocalMart Home">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#grad1)"/>
+            <path d="M6 12h20l-2 12H8L6 12Z" fill="white" opacity=".9"/>
+            <path d="M11 12V9a5 5 0 0110 0v3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <defs><linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>
+          </svg>
+        </div>
+        <span class="logo-text">Local<span>Mart</span></span>
+      </a>
+
+      <div class="header-actions">
+        <button class="action-btn cart-btn" onclick="toggleCart()" aria-label="Shopping cart" id="cart-toggle-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="action-label">Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html" class="mobile-nav-link active">Home</a>
+      <a href="products.html" class="mobile-nav-link">Products</a>
+    </nav>
+
+    <!-- Desktop Category Nav -->
+    <nav class="category-nav" aria-label="Category navigation">
+      <div class="container">
+        <a href="products.html" class="cat-link active">All Products</a>
+        <a href="products.html?cat=groceries" class="cat-link">🥦 Groceries</a>
+        <a href="products.html?cat=electronics" class="cat-link">📱 Electronics</a>
+        <a href="products.html?cat=clothing" class="cat-link">👕 Clothing</a>
+        <a href="products.html?cat=home" class="cat-link">🏠 Home & Living</a>
+        <a href="products.html?cat=sports" class="cat-link">⚽ Sports</a>
+        <a href="products.html?cat=beauty" class="cat-link">💄 Beauty</a>
+        <a href="products.html?cat=books" class="cat-link">📚 Books</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2 class="cart-title">Shopping Cart <span id="cart-header-count">(0)</span></h2>
+      <button class="cart-close" onclick="toggleCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+        <a href="products.html" class="btn btn-primary" onclick="toggleCart()">Start Shopping</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0.00</span>
+      </div>
+      <div class="cart-delivery-note">🚚 Free delivery on orders above ₹499</div>
+      <a href="checkout.html" class="btn btn-primary btn-full">Proceed to Checkout</a>
+      <button class="btn btn-outline btn-full" onclick="toggleCart()">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-label="Hero banner">
+      <div class="hero-slides" id="hero-slides">
+        <div class="hero-slide active">
+          <div class="hero-content container">
+            <div class="hero-badge">🏪 Your Neighborhood Store</div>
+            <h1 class="hero-title">Everything You <br><span class="hero-gradient-text">Need, Delivered</span></h1>
+            <p class="hero-subtitle">Fresh groceries, electronics, clothing & more — delivered right to your doorstep from your local store.</p>
+            <div class="hero-cta-group">
+              <a href="products.html" class="btn btn-primary btn-lg">Shop Now →</a>
+              <a href="products.html?cat=groceries" class="btn btn-glass btn-lg">View Groceries</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><strong>500+</strong><span>Products</span></div>
+              <div class="stat"><strong>4.8★</strong><span>Rating</span></div>
+              <div class="stat"><strong>2hr</strong><span>Delivery</span></div>
+            </div>
+          </div>
+          <div class="hero-image-wrapper">
+            <div class="hero-floating-card card-1">
+              <span>🥕</span> Fresh Veggies<br><small>Just Arrived</small>
+            </div>
+            <div class="hero-floating-card card-2">
+              <span>⚡</span> Flash Sale<br><small>Up to 40% off</small>
+            </div>
+            <div class="hero-floating-card card-3">
+              <span>🚚</span> Free Delivery<br><small>Above ₹499</small>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BADGES -->
+    <section class="trust-badges" aria-label="Trust badges">
+      <div class="container">
+        <div class="badge-grid">
+          <div class="trust-badge">
+            <div class="badge-icon">🚚</div>
+            <div class="badge-text"><strong>Fast Delivery</strong><span>2-hour delivery</span></div>
+          </div>
+          <div class="trust-badge">
+            <div class="badge-icon">🔒</div>
+            <div class="badge-text"><strong>Secure Payment</strong><span>100% safe</span></div>
+          </div>
+          <div class="trust-badge">
+            <div class="badge-icon">↩️</div>
+            <div class="badge-text"><strong>Easy Returns</strong><span>7-day return policy</span></div>
+          </div>
+          <div class="trust-badge">
+            <div class="badge-icon">⭐</div>
+            <div class="badge-text"><strong>Quality Assured</strong><span>Handpicked products</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="section categories-section" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="categories-heading">Shop by Category</h2>
+          <a href="products.html" class="section-link">View All →</a>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASH SALE BANNER -->
+    <section class="flash-sale-banner" aria-label="Flash sale">
+      <div class="container">
+        <div class="flash-inner">
+          <div class="flash-text">
+            <div class="flash-badge">⚡ FLASH SALE</div>
+            <h2>Up to 40% Off on Electronics</h2>
+            <p>Limited time offer. Don't miss out!</p>
+          </div>
+          <div class="flash-timer" id="flash-timer">
+            <div class="time-block"><span id="t-hours">00</span><label>Hours</label></div>
+            <div class="time-sep">:</div>
+            <div class="time-block"><span id="t-mins">00</span><label>Mins</label></div>
+            <div class="time-sep">:</div>
+            <div class="time-block"><span id="t-secs">00</span><label>Secs</label></div>
+          </div>
+          <a href="products.html?cat=electronics" class="btn btn-white">Shop Electronics</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="featured-heading">Featured Products</h2>
+          <a href="products.html" class="section-link">See all products →</a>
+        </div>
+        <div class="products-grid" id="featured-products-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO BANNERS -->
+    <section class="section promo-section" aria-label="Promotional banners">
+      <div class="container">
+        <div class="promo-grid">
+          <div class="promo-card promo-green">
+            <div class="promo-content">
+              <span class="promo-tag">Fresh Daily</span>
+              <h3>Organic Fruits & Vegetables</h3>
+              <p>Sourced directly from local farmers every morning.</p>
+              <a href="products.html?cat=groceries" class="btn btn-white-sm">Shop Groceries</a>
+            </div>
+            <div class="promo-emoji">🥦</div>
+          </div>
+          <div class="promo-card promo-purple">
+            <div class="promo-content">
+              <span class="promo-tag">New Arrivals</span>
+              <h3>Latest Tech & Gadgets</h3>
+              <p>Stay up to date with the newest tech products.</p>
+              <a href="products.html?cat=electronics" class="btn btn-white-sm">Shop Electronics</a>
+            </div>
+            <div class="promo-emoji">📱</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="section" aria-labelledby="new-arrivals-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="new-arrivals-heading">New Arrivals</h2>
+          <a href="products.html" class="section-link">View all →</a>
+        </div>
+        <div class="products-grid" id="new-arrivals-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-inner">
+          <div class="newsletter-text">
+            <h2 id="newsletter-heading">Stay in the Loop</h2>
+            <p>Get exclusive deals, new arrivals, and local store news delivered to your inbox.</p>
+          </div>
+          <form class="newsletter-form" onsubmit="handleNewsletter(event)" role="form">
+            <input type="email" id="newsletter-email" placeholder="Enter your email address" required aria-label="Email address" class="newsletter-input" />
+            <button type="submit" class="btn btn-primary" id="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="url(#grad2)"/><path d="M6 12h20l-2 12H8L6 12Z" fill="white" opacity=".9"/><path d="M11 12V9a5 5 0 0110 0v3" stroke="white" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="grad2" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs></svg>
+            </div>
+            <span class="logo-text">Local<span>Mart</span></span>
+          </a>
+          <p class="footer-desc">Your trusted neighborhood store, now online. Fresh products, fair prices, fast delivery.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">📘</a>
+            <a href="#" class="social-link" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="products.html?cat=groceries">Groceries</a></li>
+            <li><a href="products.html?cat=electronics">Electronics</a></li>
+            <li><a href="products.html?cat=clothing">Clothing</a></li>
+            <li><a href="products.html?cat=home">Home & Living</a></li>
+            <li><a href="products.html?cat=sports">Sports & Fitness</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 LocalMart. All rights reserved. Made with ❤️ for your neighborhood.</p>
+        <div class="payment-badges">
+          <span class="pay-badge">💳 Cards</span>
+          <span class="pay-badge">📱 UPI</span>
+          <span class="pay-badge">💰 COD</span>
+          <span class="pay-badge">🏦 Net Banking</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

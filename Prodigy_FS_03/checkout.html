@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – LocalMart</title>
+  <meta name="description" content="Complete your LocalMart purchase. Secure checkout with multiple payment options." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <header class="header checkout-header" id="main-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo" aria-label="LocalMart Home">
+        <div class="logo-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="url(#gradC1)"/><path d="M6 12h20l-2 12H8L6 12Z" fill="white" opacity=".9"/><path d="M11 12V9a5 5 0 0110 0v3" stroke="white" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="gradC1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs></svg></div>
+        <span class="logo-text">Local<span>Mart</span></span>
+      </a>
+      <div class="checkout-steps">
+        <div class="checkout-step active" id="step-indicator-1">
+          <div class="step-num">1</div>
+          <span>Cart</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="checkout-step active" id="step-indicator-2">
+          <div class="step-num">2</div>
+          <span>Details</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="checkout-step" id="step-indicator-3">
+          <div class="step-num">3</div>
+          <span>Payment</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="checkout-step" id="step-indicator-4">
+          <div class="step-num">4</div>
+          <span>Confirm</span>
+        </div>
+      </div>
+      <div class="secure-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Secure Checkout
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-page container" id="main-content">
+    <div class="checkout-layout">
+
+      <!-- Left: Forms -->
+      <div class="checkout-forms">
+
+        <!-- Step 1: Delivery Info -->
+        <div class="checkout-card" id="checkout-step-1">
+          <h2 class="checkout-card-title">
+            <span class="step-badge">1</span> Delivery Information
+          </h2>
+          <form id="delivery-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-first-name">First Name *</label>
+                <input type="text" id="c-first-name" placeholder="Raj" required class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="c-last-name">Last Name *</label>
+                <input type="text" id="c-last-name" placeholder="Kumar" required class="form-input" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-phone">Phone Number *</label>
+                <input type="tel" id="c-phone" placeholder="+91 98765 43210" required class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email Address *</label>
+                <input type="email" id="c-email" placeholder="raj@example.com" required class="form-input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c-address">Delivery Address *</label>
+              <input type="text" id="c-address" placeholder="House/Flat No, Street, Area" required class="form-input" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-city">City *</label>
+                <input type="text" id="c-city" placeholder="New Delhi" required class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="c-pincode">Pincode *</label>
+                <input type="text" id="c-pincode" placeholder="110001" required class="form-input" maxlength="6" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c-notes">Delivery Notes (optional)</label>
+              <input type="text" id="c-notes" placeholder="Gate code, landmark, etc." class="form-input" />
+            </div>
+            <div class="delivery-type-options">
+              <h4>Delivery Type</h4>
+              <div class="delivery-options-grid">
+                <label class="delivery-option selected" for="delivery-standard" id="delivery-standard-label">
+                  <input type="radio" name="delivery-type" id="delivery-standard" value="standard" checked onchange="updateDeliveryType('standard')" />
+                  <div class="delivery-option-content">
+                    <span class="delivery-option-icon">🚚</span>
+                    <div>
+                      <div class="delivery-option-name">Standard</div>
+                      <div class="delivery-option-desc">Same day delivery</div>
+                    </div>
+                    <div class="delivery-option-price">₹29</div>
+                  </div>
+                </label>
+                <label class="delivery-option" for="delivery-express" id="delivery-express-label">
+                  <input type="radio" name="delivery-type" id="delivery-express" value="express" onchange="updateDeliveryType('express')" />
+                  <div class="delivery-option-content">
+                    <span class="delivery-option-icon">⚡</span>
+                    <div>
+                      <div class="delivery-option-name">Express</div>
+                      <div class="delivery-option-desc">2-hour delivery</div>
+                    </div>
+                    <div class="delivery-option-price">₹49</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" onclick="proceedToPayment()">Continue to Payment →</button>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment -->
+        <div class="checkout-card" id="checkout-step-2" style="display:none;">
+          <h2 class="checkout-card-title">
+            <span class="step-badge">2</span> Payment Method
+          </h2>
+          <div class="payment-methods">
+            <label class="payment-method selected" for="pay-upi" id="pay-upi-label">
+              <input type="radio" name="payment" id="pay-upi" value="upi" checked onchange="selectPayment('upi')" />
+              <div class="payment-method-content">
+                <span class="payment-icon">📱</span>
+                <div>
+                  <div class="payment-name">UPI Payment</div>
+                  <div class="payment-desc">GPay, PhonePe, Paytm</div>
+                </div>
+              </div>
+            </label>
+            <label class="payment-method" for="pay-card" id="pay-card-label">
+              <input type="radio" name="payment" id="pay-card" value="card" onchange="selectPayment('card')" />
+              <div class="payment-method-content">
+                <span class="payment-icon">💳</span>
+                <div>
+                  <div class="payment-name">Credit / Debit Card</div>
+                  <div class="payment-desc">Visa, Mastercard, RuPay</div>
+                </div>
+              </div>
+            </label>
+            <label class="payment-method" for="pay-netbanking" id="pay-netbanking-label">
+              <input type="radio" name="payment" id="pay-netbanking" value="netbanking" onchange="selectPayment('netbanking')" />
+              <div class="payment-method-content">
+                <span class="payment-icon">🏦</span>
+                <div>
+                  <div class="payment-name">Net Banking</div>
+                  <div class="payment-desc">All major banks</div>
+                </div>
+              </div>
+            </label>
+            <label class="payment-method" for="pay-cod" id="pay-cod-label">
+              <input type="radio" name="payment" id="pay-cod" value="cod" onchange="selectPayment('cod')" />
+              <div class="payment-method-content">
+                <span class="payment-icon">💰</span>
+                <div>
+                  <div class="payment-name">Cash on Delivery</div>
+                  <div class="payment-desc">Pay when delivered</div>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- UPI Input -->
+          <div class="payment-details-panel" id="upi-panel">
+            <div class="form-group">
+              <label for="upi-id">UPI ID</label>
+              <input type="text" id="upi-id" placeholder="yourname@upi" class="form-input" />
+            </div>
+          </div>
+
+          <!-- Card Input -->
+          <div class="payment-details-panel" id="card-panel" style="display:none;">
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" placeholder="1234 5678 9012 3456" class="form-input" maxlength="19" oninput="formatCardNumber(this)" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-expiry">Expiry Date</label>
+                <input type="text" id="card-expiry" placeholder="MM/YY" class="form-input" maxlength="5" oninput="formatExpiry(this)" />
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">CVV</label>
+                <input type="password" id="card-cvv" placeholder="•••" class="form-input" maxlength="3" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="card-name">Name on Card</label>
+              <input type="text" id="card-name" placeholder="RAJ KUMAR" class="form-input" />
+            </div>
+          </div>
+
+          <!-- Coupon Code -->
+          <div class="coupon-section">
+            <h4>Have a coupon?</h4>
+            <div class="coupon-input-wrapper">
+              <input type="text" id="coupon-input" placeholder="Enter coupon code" class="form-input" />
+              <button type="button" class="btn btn-outline" onclick="applyCoupon()" id="apply-coupon-btn">Apply</button>
+            </div>
+            <div class="coupon-msg" id="coupon-msg"></div>
+          </div>
+
+          <div class="checkout-btn-row">
+            <button class="btn btn-outline" onclick="backToDelivery()">← Back</button>
+            <button class="btn btn-primary" onclick="placeOrder()" id="place-order-btn">Place Order 🎉</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div class="checkout-card order-success" id="checkout-step-3" style="display:none;">
+          <div class="success-animation">
+            <div class="success-circle">✓</div>
+          </div>
+          <h2>Order Placed Successfully! 🎉</h2>
+          <p class="success-message">Thank you for shopping with LocalMart! Your order has been confirmed.</p>
+          <div class="order-id-display">
+            Order ID: <strong id="success-order-id">LM-2026-XXXX</strong>
+          </div>
+          <div class="success-info">
+            <div class="success-info-item">
+              <span>📦</span> Estimated delivery: <strong id="success-delivery-time">Today, 2-4 PM</strong>
+            </div>
+            <div class="success-info-item">
+              <span>📱</span> SMS confirmation sent to your phone
+            </div>
+          </div>
+          <div class="success-actions">
+            <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+            <a href="index.html" class="btn btn-outline">Back to Home</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="order-summary-panel">
+        <div class="order-summary-card">
+          <h3 class="summary-title">Order Summary</h3>
+          <div class="summary-items" id="summary-items">
+            <!-- Injected by JS -->
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">₹0.00</span>
+          </div>
+          <div class="summary-row" id="delivery-row">
+            <span>Delivery</span>
+            <span id="summary-delivery">₹29.00</span>
+          </div>
+          <div class="summary-row discount-row" id="discount-row" style="display:none;">
+            <span>Discount</span>
+            <span id="summary-discount" class="discount-amount">-₹0.00</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="summary-total">₹0.00</span>
+          </div>
+          <div class="summary-secure">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Secure & Encrypted Payment
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
